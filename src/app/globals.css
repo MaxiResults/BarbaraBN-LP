@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Identidade provisória. Quando o manual BN chegar, troque só este bloco
+   (as fontes ficam em src/app/layout.tsx). */
+@theme {
+  --color-bordo: #5a1020;
+  --color-bordo-fundo: #3f0914;
+  --color-papel: #f9f6f1;
+  --color-areia: #ece4d8;
+  --color-linha: #d5c9ba;
+  --color-ouro: #d8b368;
+  --color-ouro-claro: #ebcb87;
+  --color-ouro-texto: #79591a;
+  --color-tinta: #2b1217;
+  --color-tinta-suave: #66484e;
+  --color-claro: #fbf3ea;
+  --color-claro-suave: #e5cfc8;
+  --color-reserva: #f3e2bd;
+  --color-reserva-texto: #4a3206;
+  --font-titulo: var(--fonte-titulo), Georgia, serif;
+  --font-texto: var(--fonte-texto), "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-papel font-texto text-[17px] leading-[1.6] text-tinta; }
+  h1, h2, h3 { @apply font-titulo font-normal text-balance; }
+  h1 { @apply text-[clamp(36px,4.7vw,60px)] leading-[1.06]; }
+  h2 { @apply text-[clamp(30px,3.6vw,46px)] leading-[1.1]; }
+  h3 { @apply text-2xl leading-tight; }
+  p { @apply text-pretty; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-ouro); outline-offset: 3px; }
+  .fundo-ouro :focus-visible { outline-color: var(--color-bordo); }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@utility faixa {
+  @apply mx-auto w-full max-w-[1200px] px-5 md:px-6;
+}
+@utility secao {
+  @apply py-[72px] lg:py-[92px];
+}
+@utility botao {
+  @apply inline-flex min-h-14 items-center justify-center rounded-md px-7 py-3.5 text-center text-lg leading-tight font-bold transition hover:-translate-y-0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; }
+}
