@@ -7,17 +7,20 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
-  const fonte = await readFile(join(process.cwd(), "assets/YoungSerif-Regular.ttf"));
+  const [fonte, logo] = await Promise.all([
+    readFile(join(process.cwd(), "assets/CormorantGaramond-SemiBold.woff")),
+    readFile(join(process.cwd(), "src/imagens/logo-off-white.png"), "base64"),
+  ]);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#5a1020", color: "#fbf3ea", padding: 80, fontFamily: "Young Serif" }}>
-        <div style={{ fontSize: 40 }}>Bárbara Neves</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#6b0f1a", color: "#fbf7f1", padding: 80, fontFamily: "Cormorant Garamond" }}>
+        <img src={`data:image/png;base64,${logo}`} width={440} height={128} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 132, color: "#d8b368", lineHeight: 1 }}>Método ALTA</div>
-          <div style={{ fontSize: 50, marginTop: 28 }}>Do diagnóstico à alta do seu perfil.</div>
+          <div style={{ fontSize: 150, color: "#fbf7f1", lineHeight: 1 }}>Método ALTA</div>
+          <div style={{ fontSize: 56, marginTop: 24, paddingTop: 24, borderTop: "3px solid #c89b5b" }}>Do diagnóstico à alta do seu perfil.</div>
         </div>
       </div>
     ),
-    { ...size, fonts: [{ name: "Young Serif", data: fonte, weight: 400, style: "normal" }] },
+    { ...size, fonts: [{ name: "Cormorant Garamond", data: fonte, weight: 600, style: "normal" }] },
   );
 }

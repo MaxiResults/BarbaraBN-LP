@@ -30,7 +30,8 @@ As variáveis de `.env.example` entram no build. No Docker, passe cada uma com `
 | Módulos, bônus, dúvidas, triagem | `src/content/curso.ts` |
 | Demais textos da página | `src/app/metodo-alta/page.tsx` |
 | Preço, Pix e parcelas | `src/lib/preco.ts` |
-| Cores | `src/app/globals.css` (bloco `@theme`) |
+| Cores do manual | `src/app/globals.css` (bloco `@theme`) |
+| Logo | `src/imagens` e `src/components/Logo.tsx` |
 | Fontes | `src/app/layout.tsx` |
 
 ## Publicação

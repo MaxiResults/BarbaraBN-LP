@@ -83,3 +83,9 @@ test("prévia fica fora do Google", async ({ page, request }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
 });
+
+test("logo respeita o tamanho mínimo do manual", async ({ page }) => {
+  const logos = page.getByRole("img", { name: /mentoria e estratégia digital/ });
+  await expect(logos).toHaveCount(2);
+  for (const logo of await logos.all()) expect((await logo.boundingBox())!.width).toBeGreaterThanOrEqual(160);
+});

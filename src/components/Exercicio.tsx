@@ -13,9 +13,9 @@ export function Exercicio() {
   const [quem, publico, ajuda] = CAMPOS.map((c, i) => (valores[i].trim() || c.exemplo).replace(/[.\s]+$/, ""));
 
   return (
-    <div className="grid gap-[18px] rounded-xl bg-white p-[22px] shadow-[0_20px_50px_-28px_rgba(63,9,20,.45)] sm:p-9">
+    <div className="grid gap-[18px] rounded-xl bg-papel p-[22px] shadow-[0_20px_50px_-28px_rgba(63,9,20,.45)] sm:p-9">
       {CAMPOS.map((c, i) => (
-        <label key={c.id} htmlFor={c.id} className="grid gap-1.5 text-base font-semibold">
+        <label key={c.id} htmlFor={c.id} className="grid gap-1.5 text-[15px] font-semibold">
           {c.rotulo}
           <input
             id={c.id}
@@ -27,11 +27,11 @@ export function Exercicio() {
               const novo = e.target.value;
               setValores((atual) => atual.map((v, j) => (j === i ? novo : v)));
             }}
-            className="h-[52px] w-full rounded-md border-[1.5px] border-[#a08a80] px-3.5 text-[17px] font-normal placeholder:text-tinta-suave"
+            className="h-[52px] w-full rounded-md border-[1.5px] border-[#a08a80] px-3.5 text-[17px] font-normal placeholder:text-grafite-suave"
           />
         </label>
       ))}
-      <p data-testid="frase" aria-live="polite" className="rounded-lg bg-bordo p-[22px] font-titulo text-[22px] leading-[1.35] wrap-anywhere text-white">
+      <p data-testid="frase" aria-live="polite" className="rounded-lg bg-bordo p-[22px] font-titulo text-[27px] leading-[1.2] font-semibold wrap-anywhere text-papel">
         Sou {quem}, atendo {publico} e ajudo a {ajuda.replace(/^a /i, "")}.
       </p>
     </div>

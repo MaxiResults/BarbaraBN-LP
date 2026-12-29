@@ -32,11 +32,11 @@ export function Oferta() {
   }
 
   return (
-    <div ref={caixa} className="flex flex-col gap-5 rounded-2xl bg-papel p-[22px] text-tinta sm:p-9" data-testid="oferta">
+    <div ref={caixa} className="flex flex-col gap-5 rounded-2xl bg-papel p-[22px] text-grafite sm:p-9" data-testid="oferta">
       <h3>Curso Método ALTA</h3>
       <div className="grid grid-cols-2 rounded-lg bg-areia p-[5px]" role="group" aria-label="Forma de pagamento">
         {(["cartao", "pix"] as const).map((forma) => (
-          <button key={forma} type="button" aria-pressed={pagamento === forma} onClick={() => setPagamento(forma)} className={`min-h-12 rounded-[5px] font-semibold ${pagamento === forma ? "bg-bordo text-white" : ""}`}>
+          <button key={forma} type="button" aria-pressed={pagamento === forma} onClick={() => setPagamento(forma)} className={`min-h-12 rounded-[5px] font-semibold ${pagamento === forma ? "bg-bordo text-papel" : ""}`}>
             {forma === "pix" ? "Pix" : "Cartão"}
           </button>
         ))}
@@ -45,8 +45,8 @@ export function Oferta() {
         <p className="text-[clamp(50px,6vw,76px)] leading-none font-bold tracking-tight text-bordo">{pix ? preco.pix : preco.cheio}</p>
         <p className="mt-2.5 text-lg">{pix ? "À vista no Pix, com 10% de desconto." : `Em até ${PARCELAS}x de ${preco.parcela} sem juros.`}</p>
       </div>
-      <button type="button" onClick={comprar} className="botao bg-bordo text-white hover:bg-bordo-fundo">Quero o Método ALTA</button>
-      {aviso && <p role="status" className="rounded-lg bg-reserva px-4 py-3.5 text-[15px] text-reserva-texto">As inscrições ainda não abriram. Nada foi cobrado.</p>}
+      <button type="button" onClick={comprar} className="botao bg-bordo text-papel hover:bg-grafite">Quero o Método ALTA</button>
+      {aviso && <p role="status" className="rounded-lg border border-ouro bg-areia px-4 py-3.5 text-[15px] text-grafite">As inscrições ainda não abriram. Nada foi cobrado.</p>}
       <p><strong>7 dias de garantia.</strong> Se não gostar, peça o reembolso e receba 100% do valor.</p>
       <p>Acesso ao curso: {config.prazoAcesso ?? <Falta>prazo a definir</Falta>}</p>
     </div>

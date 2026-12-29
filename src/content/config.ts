@@ -41,7 +41,7 @@ const falta: [boolean, string][] = [
   [!config.checkoutUrl, "checkout"],
   [!config.fotoBarbara, "foto da Bárbara"],
   [!config.aprovacoes.textosDaPagina, "aprovação dos textos pela Bárbara"],
-  [!config.aprovacoes.identidadeVisual, "cores, fontes e logo do manual BN"],
+  [!config.aprovacoes.identidadeVisual, "aprovação do visual com o manual BN"],
   [!config.aprovacoes.paginasLegais, "revisão das páginas legais"],
 ];
 
