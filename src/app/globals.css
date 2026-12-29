@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Manual de identidade visual Bárbara Neves (2026).
+   Bordô: cor principal. Dourado: só em detalhes (linhas, molduras, ícones).
+   Off-white: fundo principal. Grafite: textos e fundos escuros. */
+@theme {
+  --color-bordo: #6b0f1a;
+  --color-ouro: #c89b5b;
+  --color-papel: #fbf7f1;
+  --color-grafite: #2e2e2e;
+  /* Apoio: beges que o próprio manual usa como fundo e cinza para texto secundário. */
+  --color-areia: #f3ece2;
+  --color-linha: #e2d8cc;
+  --color-grafite-suave: #5e5a57;
+  --font-titulo: var(--fonte-titulo), Georgia, serif;
+  --font-texto: var(--fonte-texto), "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-papel font-texto text-base leading-[1.65] text-grafite; }
+  h1, h2 { @apply font-titulo font-semibold text-balance; }
+  h1 { @apply text-[clamp(42px,5.3vw,70px)] leading-none; }
+  h2 { @apply text-[clamp(36px,4.1vw,54px)] leading-[1.05]; }
+  h3 { @apply text-xl leading-snug font-semibold text-balance; }
+  h1, h2 { color: var(--color-bordo); }
+  .text-papel :is(h1, h2) { color: inherit; }
+  p { @apply text-pretty; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-ouro); outline-offset: 3px; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@utility faixa {
+  @apply mx-auto w-full max-w-[1200px] px-5 md:px-6;
+}
+@utility secao {
+  @apply py-[72px] lg:py-[92px];
+}
+@utility botao {
+  @apply inline-flex min-h-14 items-center justify-center rounded-md px-7 py-3.5 text-center text-[17px] leading-tight font-semibold transition hover:-translate-y-0.5;
+}
+
+@utility rotulo {
+  @apply text-[13px] font-semibold tracking-[.16em] uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; }
+}
